@@ -41,3 +41,26 @@ jsonWrapper.GetInt("foo.bar\.child");
 - `GetEnum<T>` - Gets an enum value, using `GetString` to resolve a String first, then parse it into an enum value using `Enum.valueOf`. A Enum class type is to be provided. A default value must be provided.
 - `GetList<T>` - Gets a list backed by a `JsonArray`, in which all elements must be resolvable to `T`, using the default Gson `fromJson` method. Elements that cannot be converted will cause an error message to be printed and will be omitted from the final output, but will not stop method execution. If the initial path could not be resolved, returns an empty list. Not specifing a type will return the `JsonArray`, or `null` if the path could not be resolved.
 - `GetObject<T>` - Gets a `JsonObject` based on the provided path, and then deserializes into an object of the specified type using the default Gson `fromJson` method. Returns `null` if the path could not be resolves, or the operation fails. Not specifing a type will return the `JsonObject` contained by a new instance of a `JsonWrapper`, or `null` if the path could not be resolved.
+
+## Setting Data
+
+Setting a value is simple - simply provide a path and the desired value. The below types are supported:
+- Primitives and Strings
+- Enums
+- `JsonElement`s
+- `Map`s and `List`s
+- `IJsonSerializable`s
+- Conditional support for `ItemStacks` (Available on Spigot only).
+
+All other unsupported types are set via calling the object's `toString()` method.
+
+## Presence of a Key
+
+To see if a key is present, use the `Has(String path)` method.
+
+# IJsonSerializable
+`IJsonSerializable` is an interfaces that marks types serializable by JsonWrapper. This interface can also serve as a marker interface should there be no implementation of the default `Serialize` method.
+
+# JsonUtil
+
+JsonUtil provides a collection utility methods, such as reading and writing from/to JSON files.
