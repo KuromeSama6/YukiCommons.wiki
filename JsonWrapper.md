@@ -37,4 +37,4 @@ jsonWrapper.GetInt("foo.bar\.child");
 ```
 
 ### Get Methods
-
+- `GetString`, `GetInt`, `GetBool`, `GetDouble`, `GetLong` - These do exactly what you think they do. Similar to YamlConfiguration in the Bukkit API, an optional `def` paramter allows the default value to be passed in, which will be returned if the requested path could not be resolved. If no default paramter is passed, a built-in default value is used (`0` for all numerical types, `false` for booleans, `null` for `String`s).
