@@ -18,7 +18,7 @@ IYukiCommonsAPI.Get().RegisterCommands(MyPlugin.getInstance(), "com.mydomain.myp
 ## Writing a Command Handler
 Before starting, make sure that you've declared that command to your plugin's `plugin.yml`'s `commands` section, otherwise the command may not be recognized when executed in-game.
 
-Then, create a new class and have it extend `ICommandHandler<T>`, where `T` is the type of your command parameter. See JCommander's documentations for how parameter objects work. Make sure that your parameter object class has a default (no args) constructor. It is advised that you define your parameter object class as a nested class within your command handler.
+Then, create a new class and have it implement `ICommandHandler<T>`, where `T` is the type of your command parameter. See JCommander's documentations for how parameter objects work. Make sure that your parameter object class has a default (no args) constructor. It is advised that you define your parameter object class as a nested class within your command handler.
 
 Add the `@CommandHandler` annotation to your command handler class in order for YukiCommons to pick it up during the command registration process.
 
@@ -110,3 +110,12 @@ public class ArenaAdminCommand implements ICommandHandler<ArenaAdminCommand.Para
 An example from one of the plugins I develop, a FFA (Free-for-All) PVP plugin.
 
 ### Explanation
+- `String GetName()`: The name, or label of this command. This is the command's "official" name.
+- `String[] GetAliases()`: Any aliases of this command. Should not include what is returned by `GetName()`. If this command has no other aliases, return an empty array.
+- `Params`: This nested class is the parameter object for this command handler. This parameter object should confront to JCommander's syntax and logic in creating parameter objects.
+
+### Handling the Command
+Logic for handling the command is to be implemented in `HandleInternal(IAbstractCommandExecutor executor, T args)` in which `executor` is an abstract executor representing the executor of this command (may be the console, on Spigot and proxy), and `args` is the parameter object processed by JCommander, of the type that you specified in `ICommandHandler<T>`.
+
+### Exceptions in Handling
+YukiCommons provides supports for exceptions in the command handling process.
